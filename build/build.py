@@ -300,7 +300,7 @@ class Site:
                              eyebrow=(f'{label_en} · {verses_en(n)}', f'{label_hi} · {verses_hi(n)}'),
                              h1=(ch['title'], ch.get('titleDevanagari') or hi(ch['title'])), deva=ch.get('titleDevanagari', ''),
                              side=self.sidebar_chapters(x, ch), nxt=nxt,
-                             crumbs=([(c, self.cat_hi(c), self.cat_url(c))] if c != 'Bhagavad Gita' else []) + [(x['title'], title_hi, self.url(x) if i else None)] + ([(label_en, label_hi, None)] if i else []))
+                             crumbs=([(c, self.cat_hi(c), self.cat_url(c))] if c != 'Bhagavad Gita' else []) + [(x['title'], title_hi, self.url(x) if i else None)] + ([((label_en, label_hi) if c == 'Bhagavad Gita' or ch.get('part') else (ch['title'], ch.get('titleDevanagari') or hi(ch['title']))) + (None,)] if i else []))
 
     def reader_page(self, x, ch, verses, path, eyebrow, h1, deva, side, crumbs, nxt=None):
         cards, has_meaning = [], False

@@ -219,3 +219,4 @@ footer nav{display:flex;gap:22px}footer a{color:var(--on-navy-2)}
 }
 @media (max-width:640px){.page-title{margin-bottom:20px}.app-band h2{font-size:23px}}
 
+html[lang="hi"] .eyebrow,html[lang="hi"] .side .part{letter-spacing:0;font-size:13.5px}
