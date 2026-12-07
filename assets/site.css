@@ -220,3 +220,35 @@ footer nav{display:flex;gap:22px}footer a{color:var(--on-navy-2)}
 @media (max-width:640px){.page-title{margin-bottom:20px}.app-band h2{font-size:23px}}
 
 html[lang="hi"] .eyebrow,html[lang="hi"] .side .part{letter-spacing:0;font-size:13.5px}
+
+/* phones: the approved phone design (app-style top bar, tiles, back link, slim app line) */
+.back,.phone-home,.app-line{display:none}
+@media (max-width:640px){
+  .top .cats,.top .search-link{display:none}
+  .crumbs{display:none}
+  .back{display:block;padding-top:16px;color:var(--on-navy-2);font-size:15px}
+  .back:hover{text-decoration:none;color:var(--cream)}
+  .back .chev{color:var(--gold-hi)}
+  .layout{padding-top:8px}
+  .page-title .eyebrow{display:none}
+  .page-title h1{font-size:34px}
+  .page-title .deva-title{font-size:19px}
+  .page-title .by{font-size:14px;color:var(--on-navy-3);margin-top:2px}
+  .app-line{display:block;border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-top:12px;font-size:14px;color:var(--on-navy-2)}
+  .app-line a{color:var(--gold-hi);font-weight:600}
+  .app-band{display:none}
+  .side.works{display:none}
+  .hero{text-align:left;padding:22px 0 0;background:none}
+  .hero .deva-title{display:none}
+  .hero h1{font-size:38px;margin-top:0}
+  .hero p{margin:8px 0 0;font-size:15px;color:var(--on-navy-2)}
+  .cat-grid,.quote{display:none}
+  .phone-home{display:block;padding-top:16px}
+  .phone-home .search-link{display:flex;margin:0;height:48px}
+  .phone-home .tiles{margin-top:16px}
+  .tiles{gap:8px}
+  .tile{padding:0 18px}
+  .page-title{margin-bottom:14px}
+  main.wrap.wide{padding-top:8px!important}
+  footer{margin-top:32px}
+}

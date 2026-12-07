@@ -18,7 +18,7 @@ APP_STORE = 'https://apps.apple.com/au/app/smaran/id6819154672'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
 HINDI = json.load(open(os.path.join(HERE, 'hindi.json'), encoding='utf-8'))
-ASSET_V = '1'  # bump when assets/site.css or site.js change, so browsers fetch the new files
+ASSET_V = '2'  # bump when assets/site.css or site.js change, so browsers fetch the new files
 
 CATEGORIES = ['Bhagavad Gita', 'Stotra', 'Vedic Mantra', 'Upanishad', 'Darshan Shastra', 'Prayer']  # the app's home order
 CATEGORY_HI = {'Bhagavad Gita': 'भगवद्गीता', 'Stotra': 'स्तोत्र', 'Vedic Mantra': 'वैदिक मन्त्र', 'Upanishad': 'उपनिषद्', 'Darshan Shastra': 'दर्शन शास्त्र', 'Prayer': 'प्रार्थना'}
@@ -153,7 +153,11 @@ class Site:
         parts = []
         for label, label_hi, href in items:
             parts.append(f'<a href="{href}">{t(label, label_hi)}</a>' if href else t(label, label_hi))
-        return '<nav class="crumbs wrap wide" aria-label="Breadcrumb"><a href="' + BASE + '">' + t('Home', 'मुख्य पृष्ठ') + '</a>' + ''.join('<span class="sep">›</span>' + p for p in parts) + '</nav>'
+        back = ('Home', 'मुख्य पृष्ठ', BASE)
+        for label, label_hi, href in items:
+            if href: back = (label, label_hi, href)
+        backlink = f'<a class="back wrap" href="{back[2]}"><span class="chev">‹</span> {t(back[0], back[1])}</a>'
+        return '<nav class="crumbs wrap wide" aria-label="Breadcrumb"><a href="' + BASE + '">' + t('Home', 'मुख्य पृष्ठ') + '</a>' + ''.join('<span class="sep">›</span>' + p for p in parts) + '</nav>' + backlink
 
     # ---------- home ----------
     def home(self):
@@ -181,6 +185,7 @@ class Site:
 <ul>{lis}</ul>
 <span class="more">{t(more_en, more_hi)} <span class="chev">›</span></span></a>
 '''
+        phone_tiles = ''.join(f'<a class="tile" href="{self.cat_url(c)}"><span class="t">{t(c, self.cat_hi(c))}</span><span class="chev">{ICON["chev"]}</span></a>' for c in CATEGORIES if self.by_cat.get(c))
         body = f'''<main>
 <section class="hero"><div class="wrap">
 <div class="deva-title" lang="hi">स्मरण</div>
@@ -188,6 +193,8 @@ class Site:
 <p>{t('The Bhagavad Gita, stotras, Vedic mantras, Upanishads and prayers, in Devanagari or English transliteration, with meanings.', 'भगवद्गीता, स्तोत्र, वैदिक मन्त्र, उपनिषद् और प्रार्थनाएँ, देवनागरी या अंग्रेज़ी लिप्यंतरण में, अर्थ सहित।')}</p>
 </div></section>
 <div class="wrap cat-grid">{cards}</div>
+<div class="wrap phone-home"><a class="search-link in-page" href="{BASE}search/">{ICON['search']}{t('Search every verse', 'हर श्लोक में खोजें')}</a>
+<div class="tiles">{phone_tiles}</div></div>
 </main>
 {self.app_band()}
 <section class="quote wrap"><p>{t('There is no knowledge for seekers of comfort, and no comfort for seekers of knowledge.', 'सुखार्थिनः कुतो विद्या, कुतो विद्यार्थिनः सुखम्।')}</p></section>'''
@@ -268,7 +275,7 @@ class Site:
     def sidebar_works(self, x):
         c = x['category']
         items = ''.join(f'''<a class="item" href="{self.url(w)}"{' aria-current="page"' if w is x else ''}><span class="t">{t(w['title'], w.get('titleDevanagari') or hi(w['title']))}</span>{ICON['small-chev']}</a>''' for w in self.by_cat[c])
-        return f'''<aside class="side" aria-label="{e(c)}"><div class="head"><a href="{self.cat_url(c)}">{e(c)}</a><div class="deva-title" lang="hi">{e(self.cat_hi(c))} · {t(f'{len(self.by_cat[c])} works', f'{num_hi(len(self.by_cat[c]))} पाठ')}</div></div>{items}</aside>'''
+        return f'''<aside class="side works" aria-label="{e(c)}"><div class="head"><a href="{self.cat_url(c)}">{e(c)}</a><div class="deva-title" lang="hi">{e(self.cat_hi(c))} · {t(f'{len(self.by_cat[c])} works', f'{num_hi(len(self.by_cat[c]))} पाठ')}</div></div>{items}</aside>'''
 
     def sidebar_chapters(self, x, current):
         rows, part = '', None
@@ -336,7 +343,7 @@ class Site:
 {side}
 <main>
 <div class="page-title"><span class="eyebrow">{t(*eyebrow)}</span>
-<h1>{t(*h1) if h1[1] != h1[0] and not deva else e(h1[0])}</h1>{f'<div class="deva-title" lang="sa">{e(deva)}</div>' if deva else ''}{by}</div>
+<h1>{t(*h1) if h1[1] != h1[0] and not deva else e(h1[0])}</h1>{f'<div class="deva-title" lang="sa">{e(deva)}</div>' if deva else ''}{by}<p class="app-line">{t('Bookmark verses and read offline in the app.', 'ऐप में श्लोक बुकमार्क करें और बिना इंटरनेट के पढ़ें।')} <a href="{APP_STORE}">{t('Get the app', 'ऐप पाएँ')}</a></p></div>
 {self.controls(has_meaning)}
 <div class="verses">
 {chr(10).join(cards)}
